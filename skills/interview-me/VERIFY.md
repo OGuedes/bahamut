@@ -4,11 +4,11 @@ description: Drift-detection protocol for interview-me's --verify mode. Diffs a 
 ---
 
 <!--
-  Adaptado de interview-me, de Saurabh Kumar (Sorbh): https://github.com/Sorbh/interview-me
-  Copyright (c) 2026 Saurabh Kumar. Licença MIT: veja LICENSE nesta pasta.
+  Adapted from interview-me by Saurabh Kumar (Sorbh): https://github.com/Sorbh/interview-me
+  Copyright (c) 2026 Saurabh Kumar. MIT License: see LICENSE in this directory.
 -->
 
-> **Nota do maestro (pt-BR):** as instruções abaixo ficam em inglês por serem internas, mas **todo relatório, pergunta e opção mostrados ao usuário saem em português do Brasil**. As specs e os arquivos de estado ficam em `specs/` na raiz do projeto. A seção de decisões da spec se chama `## Registro de Decisões` (colunas `ID | Tema | Decisão | Justificativa | Origem | Data`) e a origem "Drift Accepted" se escreve `Desvio Aceito`.
+> **maestro note:** write every report, question and option shown to the user in the user's language (see "Language" in SKILL.md). Specs and state files live in `specs/` at the project root.
 
 
 # `--verify`: Spec Drift Detection Protocol
@@ -92,7 +92,7 @@ Four rules govern extraction:
 1. **`quote` is verbatim spec text.** Copy it; never paraphrase. A claim you cannot quote is a claim you invented, and requiring the quote is the only thing standing between this protocol and hallucinated requirements.
 2. **`area` is tagged now, not inferred later.** Join against `qaLog[].area` and `coverageMap` keys by topic match. Where no area matches, use the spec's own section heading. This is what makes "which coverage areas drifted" a lookup in Step 11 instead of a guess.
 3. **Extract claims, not aspirations.** "Users should have a good experience" is not a claim. "Rate-limit all public endpoints" is. When a sentence states intent with no checkable consequence, either skip it or type it `constraint` and expect it to classify as `unverifiable`.
-4. **Registro de Decisões rows are claims too**, typed `decision`. They are the only source for detecting silently reversed decisions.
+4. **Decisions Log rows are claims too**, typed `decision`. They are the only source for detecting silently reversed decisions.
 
 Write the derived claims back to `.interview.json` with `derivedFrom: "spec-prose"` — **in Step 12, after the report**, so the read-only guarantee holds. Run two is then deterministic and cheap.
 
@@ -324,7 +324,7 @@ On a match, set `securityCategory` and apply all four:
 1. **Severity is forced to `critical`**, regardless of kind.
 2. **Batch-dismiss is disabled** for that finding.
 3. **All Step 11 follow-up writes are blocked** until every such finding is addressed or explicitly risk-accepted.
-4. **Accepting requires a written rationale** from the user, recorded in both the drift ledger and the Registro de Decisões. A single keystroke must not be able to silence it.
+4. **Accepting requires a written rationale** from the user, recorded in both the drift ledger and the Decisions Log. A single keystroke must not be able to silence it.
 
 **The report always prints in full.** Reading is always safe, and halting the scan on the first security hit would let one false positive brick the whole feature.
 
@@ -393,7 +393,7 @@ Present the resolution options for the finding set via AskUserQuestion. Resolve 
 | Option | Effect |
 |---|---|
 | **Fix in code** | Nothing is written. The finding is left unresolved for a later run — say so explicitly |
-| **Accept the drift** | Reality wins. Ledger entry + `Desvio Aceito` row in the Registro de Decisões |
+| **Accept the drift** | Reality wins. Ledger entry + `Drift Accepted` row in the Decisions Log |
 | **Re-interview this area** | The spec was right and the code diverged in a way worth re-deciding. Queues the area |
 | **Acknowledge only** | Logged as `acknowledged` with severity preserved; suppressed next run but surfaced in the header |
 
@@ -415,7 +415,7 @@ After all `critical` and `major` findings are resolved, offer to batch-dismiss r
 ```
 
 ```markdown
-| D11 | Repo layout | skills/ subdirectory | plugin convention | Desvio Aceito | 2026-07-25 |
+| D11 | Repo layout | skills/ subdirectory | plugin convention | Drift Accepted | 2026-07-25 |
 ```
 
 The ledger is the machine filter that keeps the next run quiet. The log row is what a human reads six months later. Both, always — a ledger without a log row makes accepted drift invisible to anyone reading the spec, and a log row without a ledger entry leaks past suppression.
@@ -427,7 +427,7 @@ Because every claim carries its `area`:
 1. Reset exactly the drifted areas in `coverageMap` to `pending`. Leave every other area alone.
 2. Re-ask **only** those areas, following the Phase 2 interview rules.
 3. **Rewrite the spec sections that own the drifted claims, in place.** This is the point of the entire feature — appending a decision row does not fix a wrong sentence.
-4. Append the corresponding Registro de Decisões rows.
+4. Append the corresponding Decisions Log rows.
 5. Cycle those areas back to `done`.
 
 ```diff
@@ -438,7 +438,7 @@ Because every claim carries its `area`:
 
 **Show the rewrite as a diff and get confirmation before saving.** You are mutating prose a human wrote. Never touch sections that did not drift — that is what keeps the diff reviewable and preserves hand-edits, including trailing content the spec generator did not produce.
 
-Parse defensively: **do not assume the Registro de Decisões is the last section in the file.** Specs accumulate hand-pasted content after their final generated section, and appending blindly will corrupt it.
+Parse defensively: **do not assume the Decisions Log is the last section in the file.** Specs accumulate hand-pasted content after their final generated section, and appending blindly will corrupt it.
 
 ### Optional publication
 

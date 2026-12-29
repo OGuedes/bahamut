@@ -4,11 +4,11 @@ description: Document template, styling, and SVG diagram reference for the inter
 ---
 
 <!--
-  Adaptado de interview-me, de Saurabh Kumar (Sorbh): https://github.com/Sorbh/interview-me
-  Copyright (c) 2026 Saurabh Kumar. Licença MIT: veja LICENSE nesta pasta.
+  Adapted from interview-me by Saurabh Kumar (Sorbh): https://github.com/Sorbh/interview-me
+  Copyright (c) 2026 Saurabh Kumar. MIT License: see LICENSE in this directory.
 -->
 
-> **Nota do maestro (pt-BR):** as instruções abaixo ficam em inglês por serem internas, mas **todo texto visível do preview sai em português do Brasil** (`lang="pt-BR"`). Os rótulos do modelo HTML abaixo já estão traduzidos.
+> **maestro note:** write the preview in the user's language and set `<html lang>` to match. Translate the visible template labels below ("Draft for review", "At a Glance", "How It Works", table headers, etc.); keep CSS class names as they are.
 
 
 # Spec Preview: Document Template & Diagram Reference
@@ -172,24 +172,24 @@ Replace `{{PLACEHOLDER}}` markers with generated content.
     <h1>{{SPEC_TITLE}}</h1>
     <p class="subtitle">{{ONE_SENTENCE_SUMMARY}}</p>
     <div class="meta-chips">
-      <span class="chip">Rascunho para revisão</span>
-      <span class="chip info">{{N_SECTIONS}} seções</span>
+      <span class="chip">Draft for review</span>
+      <span class="chip info">{{N_SECTIONS}} sections</span>
       <span class="chip muted">{{DATE}}</span>
-      <!-- One chip per notable flag, e.g. <span class="chip warn">2 riscos em aberto</span> -->
+      <!-- One chip per notable flag, e.g. <span class="chip warn">2 open risks</span> -->
     </div>
   </header>
 
-  <!-- Visão Rápida: the 10-second read. 3-4 cards max. -->
+  <!-- At a Glance: the 10-second read. 3-4 cards max. -->
   <div class="glance">
-    <div class="glance-card"><div class="label">Problema</div><div class="value">{{PROBLEM_ONE_LINER}}</div></div>
-    <div class="glance-card"><div class="label">Abordagem</div><div class="value">{{APPROACH_ONE_LINER}}</div></div>
+    <div class="glance-card"><div class="label">Problem</div><div class="value">{{PROBLEM_ONE_LINER}}</div></div>
+    <div class="glance-card"><div class="label">Approach</div><div class="value">{{APPROACH_ONE_LINER}}</div></div>
     <div class="glance-card"><div class="label">Stack</div><div class="value">{{STACK_ONE_LINER}}</div></div>
-    <div class="glance-card risk"><div class="label">Maior Risco</div><div class="value">{{TOP_RISK_ONE_LINER}}</div></div>
+    <div class="glance-card risk"><div class="label">Top Risk</div><div class="value">{{TOP_RISK_ONE_LINER}}</div></div>
   </div>
 
   <!-- FIRST section is always the big-picture flow diagram -->
   <section class="section">
-    <h2>Como Funciona</h2>
+    <h2>How It Works</h2>
     <div class="diagram-wrap">{{MAIN_FLOW_SVG}}</div>
     <p class="diagram-caption">{{MAIN_FLOW_CAPTION}}</p>
     <p>{{TWO_TO_FOUR_SENTENCE_OVERVIEW}}</p>
@@ -202,16 +202,16 @@ Replace `{{PLACEHOLDER}}` markers with generated content.
        SVG diagram comes right after the TL;DR, then 2-5 sentences of prose.
        Only areas with no natural visual get prose/list/table alone. -->
 
-  <!-- Registro de Decisões -->
+  <!-- Decisions Log -->
   <section class="section">
-    <h2>Registro de Decisões</h2>
+    <h2>Decisions Log</h2>
     <details>
-      <summary>{{N_DECISIONS}} decisões registradas — clique para ver</summary>
+      <summary>{{N_DECISIONS}} decisions recorded — expand to view</summary>
       <div class="table-wrap">
         <!-- Six columns, in this order — same contract as the markdown spec's
-             Registro de Decisões. Origem é uma de: Entrevista, Red Team, Desvio Aceito. -->
+             Decisions Log. Source is one of: Interview, Red Team, Drift Accepted. -->
         <table>
-          <thead><tr><th>ID</th><th>Tema</th><th>Decisão</th><th>Justificativa</th><th>Origem</th><th>Data</th></tr></thead>
+          <thead><tr><th>ID</th><th>Topic</th><th>Decision</th><th>Rationale</th><th>Source</th><th>Date</th></tr></thead>
           <tbody>{{DECISION_ROWS}}</tbody>
         </table>
       </div>
@@ -220,9 +220,9 @@ Replace `{{PLACEHOLDER}}` markers with generated content.
 
   <!-- Implementation Order -->
   <section class="section">
-    <h2>Ordem de Implementação</h2>
+    <h2>Implementation Order</h2>
     <div class="diagram-wrap">{{DEPENDENCY_GRAPH_SVG}}</div>
-    <p class="diagram-caption">Grafo de dependências dos componentes — construa da esquerda para a direita</p>
+    <p class="diagram-caption">Component dependency graph — build left to right</p>
     <ol class="timeline">
       {{TIMELINE_ITEMS}}
       <!-- <li data-step="1"><span class="step-title">Title</span><br><span class="step-detail">What and why</span></li> -->
@@ -334,15 +334,15 @@ Every diagram SVG uses a `viewBox` (no fixed width/height attributes), inherits 
 
 ## Section Content Generation Rules
 
-The page is built for skimming — a reviewer should get the gist in three levels: **(1)** hero + Visão Rápida cards ≈ 10 seconds, **(2)** flow diagrams + section TL;DRs ≈ 1 minute, **(3)** full prose only where they care.
+The page is built for skimming — a reviewer should get the gist in three levels: **(1)** hero + At a Glance cards ≈ 10 seconds, **(2)** flow diagrams + section TL;DRs ≈ 1 minute, **(3)** full prose only where they care.
 
-1. **Visão Rápida** — 3-4 cards, one line each: Problema, Abordagem, Stack, Maior Risco. Ruthlessly short.
-2. **Como Funciona** — always the first section, always has the main flow diagram. Generated from the requirement + pre-analysis summary.
+1. **At a Glance** — 3-4 cards, one line each: Problem, Approach, Stack, Top Risk. Ruthlessly short.
+2. **How It Works** — always the first section, always has the main flow diagram. Generated from the requirement + pre-analysis summary.
 3. **Every section starts with `<p class="section-tldr">`** — one sentence capturing that section's gist.
 4. **Goals & Non-Goals** — Goals as `<ul>`, Non-Goals as a separate `<ul>` under an `<h3>`.
 5. **One section per coverage area** — Technical Design, API Design, Data Model, Error Handling, etc. Diagram right after the TL;DR when the area has flow or structure; otherwise concise prose, lists, or tables.
-6. **Registro de Decisões** — collapsible `<details>` table: ID, Tema, Decisão, Justificativa, Origem, Data. Collapsed by default.
-7. **Ordem de Implementação** — dependency graph SVG + the `.timeline` ordered list.
+6. **Decisions Log** — collapsible `<details>` table: #, Topic, Decision, Rationale. Collapsed by default.
+7. **Implementation Order** — dependency graph SVG + the `.timeline` ordered list.
 
 ## Local-File Fallback
 
@@ -350,7 +350,7 @@ If the Artifact tool is unavailable and the preview is written as a local HTML f
 
 ```html
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
