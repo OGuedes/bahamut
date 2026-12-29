@@ -1,7 +1,7 @@
 {
   "name": "maestro",
-  "version": "0.1.0",
-  "description": "Gestão de projetos com o Claude Code, em português: entrevista de projeto que gera uma spec em specs/. Em breve: painel HTML de progresso e orquestração de subagentes por modelo.",
+  "version": "0.2.0",
+  "description": "Project management for Claude Code in English and Portuguese: a project interview that writes a spec to specs/. Coming next: an HTML progress dashboard and per-model subagent orchestration.",
   "author": {
     "name": "OGuedes",
     "url": "https://github.com/OGuedes"
@@ -9,5 +9,11 @@
   "homepage": "https://github.com/OGuedes/maestro",
   "repository": "https://github.com/OGuedes/maestro",
   "license": "MIT",
-  "keywords": ["spec", "entrevista", "planejamento", "gestao-de-projeto", "pt-BR"]
+  "keywords": [
+    "spec",
+    "interview",
+    "planning",
+    "project-management",
+    "pt-BR"
+  ]
 }

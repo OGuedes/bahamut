@@ -1,52 +1,54 @@
 # maestro
 
-Plugin do [Claude Code](https://code.claude.com) para planejar e acompanhar projetos, tudo em português.
+🇺🇸 **English** · 🇧🇷 [Português](README.pt-BR.md)
 
-A ideia é simples: antes de escrever código, o maestro entrevista você sobre o projeto e escreve uma **spec** (especificação). Depois, nas próximas etapas, ele vai mostrar o andamento do projeto num painel e dividir o trabalho entre subagentes, cada um no modelo de IA mais adequado à tarefa.
+A [Claude Code](https://code.claude.com) plugin for planning and tracking software projects, in English or Portuguese.
 
-## O que já funciona (etapa 1)
+The idea is simple: before any code is written, maestro interviews you about the project and writes a **spec**. In the next stages it will show project progress on a dashboard and split the work across subagents, each running on the model best suited to the task.
 
-**Entrevista de projeto** — a skill `interview-me`:
+## What works today (stage 1)
 
-- lê uma ideia em texto, um arquivo ou uma issue do GitHub;
-- faz perguntas uma de cada vez, com opções para escolher, e questiona quando algo parece arriscado ou contraditório;
-- pode rodar um "red team" opcional, um agente que ataca o design para achar falhas antes de você codar;
-- salva o resultado em `specs/` no seu projeto:
-  - `specs/spec-<nome>.md` — a spec em português;
-  - `specs/.spec-<nome>.interview.json` — o estado da entrevista, para retomar depois;
-- com `--verify`, compara uma spec antiga com o código atual e aponta o que mudou.
+**Project interview** — the `interview-me` skill:
 
-Como usar, dentro do Claude Code, na pasta do seu projeto:
+- reads a free-text idea, a file, or a GitHub issue;
+- talks in your language (English, Portuguese, or another) and asks one question at a time, with options to pick from, pushing back when something looks risky or contradictory;
+- can run an optional red-team pass, an agent that attacks the design to find gaps before you code;
+- saves the result under `specs/` in your project:
+  - `specs/spec-<name>.md` — the spec, in the interview language;
+  - `specs/.spec-<name>.interview.json` — interview state, so you can resume later;
+- with `--verify`, compares an existing spec against the current code and reports drift.
+
+Usage, inside Claude Code, from your project folder:
 
 ```text
-/interview-me quero um app de lista de tarefas com login
-/interview-me docs/ideia.md
+/interview-me a to-do list app with login
+/interview-me docs/idea.md
 /interview-me #42
-/interview-me --verify specs/spec-lista-de-tarefas.md
+/interview-me --verify specs/spec-todo-app.md
 ```
 
-## Etapas planejadas
+## Roadmap
 
-| Etapa | O que é | Situação |
+| Stage | What it is | Status |
 |---|---|---|
-| 1. Entrevista | Entrevista antes de codar, que gera uma spec em `specs/` | ✅ pronta |
-| 2. Painel | Página HTML com barra de progresso geral, porcentagem por fase, prazos, o que está em protótipo, specs, skills e plugins usados e o que cada subagente está fazendo | 🗓️ em design |
-| 3. Orquestração | Divide o trabalho entre subagentes, cada um no modelo mais adequado (Opus, Fable, Sonnet, Haiku) | 🗓️ em design |
+| 1. Interview | Pre-coding interview that writes a spec to `specs/` | ✅ done |
+| 2. Dashboard | HTML page with overall progress, per-phase percentage, deadlines, what is in prototype, specs, skills and plugins in use, and what each subagent is doing | 🗓️ in design |
+| 3. Orchestration | Splits work across subagents, each on the best-fit model (Opus, Fable, Sonnet, Haiku) | 🗓️ in design |
 
-O painel vai ler a pasta `specs/`, por isso a entrevista já salva tudo lá.
+The dashboard will read `specs/`, which is why the interview already saves everything there.
 
-## Como instalar
+## Installation
 
-O repositório é privado por enquanto: para instalar pelo GitHub você precisa ter acesso a ele e estar logado no `gh`.
+The repository is private for now: installing from GitHub requires access to it and a logged-in `gh`.
 
-No Claude Code:
+Inside Claude Code:
 
 ```text
 /plugin marketplace add OGuedes/maestro
 /plugin install maestro@maestro
 ```
 
-Ou no terminal:
+Or from a terminal:
 
 ```bash
 claude plugin marketplace add OGuedes/maestro
@@ -56,42 +58,43 @@ claude plugin marketplace add OGuedes/maestro
 claude plugin install maestro@maestro
 ```
 
-Para testar a partir de uma cópia local (por exemplo, depois de clonar):
+From a local clone:
 
 ```bash
 claude plugin marketplace add ~/projetos/maestro
 ```
 
-Para remover:
+To uninstall:
 
 ```bash
 claude plugin uninstall maestro@maestro
 ```
 
-## Estrutura
+## Layout
 
 ```text
 maestro/
 ├── .claude-plugin/
-│   ├── plugin.json         # manifesto do plugin
-│   └── marketplace.json    # este repositório também é o marketplace
+│   ├── plugin.json         # plugin manifest
+│   └── marketplace.json    # this repo is also the marketplace
 ├── skills/
-│   └── interview-me/       # skill de entrevista (adaptada, MIT de Sorbh)
+│   └── interview-me/       # interview skill (adapted, MIT by Sorbh)
 │       ├── SKILL.md
 │       ├── STYLE_PRESETS.md
 │       ├── VERIFY.md
 │       └── LICENSE
 ├── LICENSE
-└── README.md
+├── README.md               # English
+└── README.pt-BR.md         # Portuguese
 ```
 
-## Créditos e referências
+## Credits and references
 
-- **[Sorbh/interview-me](https://github.com/Sorbh/interview-me)** (MIT, © 2026 Saurabh Kumar) — a skill de entrevista foi **copiada** daqui e adaptada: tradução para pt-BR e specs salvas em `specs/`. O aviso de licença original está em [`skills/interview-me/LICENSE`](skills/interview-me/LICENSE). Os arquivos `STYLE_PRESETS.md` e `VERIFY.md` mantêm as instruções internas em inglês, com uma nota pedindo saída em português.
-- **[hoangsonww/Claude-Code-Agent-Monitor](https://github.com/hoangsonww/Claude-Code-Agent-Monitor)** (MIT) — **inspiração** para o painel: captura da atividade dos agentes por hooks. Nenhum código copiado.
-- **[Yeachan-Heo/oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode)** (MIT) — **inspiração** para a orquestração: a regra de qual modelo pega cada tarefa. Nenhum código copiado.
-- **[ruvnet/ruflo](https://github.com/ruvnet/ruflo)** (MIT) — **inspiração** para enxames de agentes; possível integração opcional no futuro. Nenhum código copiado.
+- **[Sorbh/interview-me](https://github.com/Sorbh/interview-me)** (MIT, © 2026 Saurabh Kumar) — the interview skill is **copied** from here and adapted: it replies in the user's language and saves specs under `specs/`. The original license notice is kept in [`skills/interview-me/LICENSE`](skills/interview-me/LICENSE).
+- **[hoangsonww/Claude-Code-Agent-Monitor](https://github.com/hoangsonww/Claude-Code-Agent-Monitor)** (MIT) — **inspiration** for the dashboard: capturing agent activity through hooks. No code copied.
+- **[Yeachan-Heo/oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode)** (MIT) — **inspiration** for orchestration: the rule for which model takes which task. No code copied.
+- **[ruvnet/ruflo](https://github.com/ruvnet/ruflo)** (MIT) — **inspiration** for agent swarms; possible optional integration later. No code copied.
 
-## Licença
+## License
 
-[MIT](LICENSE) © 2026 OGuedes. A pasta `skills/interview-me/` contém trabalho derivado de interview-me, também MIT.
+[MIT](LICENSE) © 2026 OGuedes. The `skills/interview-me/` directory contains work derived from interview-me, also MIT.
