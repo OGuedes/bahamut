@@ -1,21 +1,21 @@
 {
-  "name": "maestro",
-  "description": "Marketplace for the maestro plugin by OGuedes",
+  "name": "throne",
+  "description": "Marketplace for the throne plugin by OGuedes",
   "owner": {
     "name": "OGuedes",
     "url": "https://github.com/OGuedes"
   },
   "plugins": [
     {
-      "name": "maestro",
+      "name": "throne",
       "source": "./",
       "description": "Project management for Claude Code in English and Portuguese: a project interview that writes a spec to specs/. Coming next: an HTML progress dashboard and per-model subagent orchestration.",
       "version": "0.2.0",
       "author": {
         "name": "OGuedes"
       },
-      "homepage": "https://github.com/OGuedes/maestro",
-      "repository": "https://github.com/OGuedes/maestro",
+      "homepage": "https://github.com/OGuedes/throne",
+      "repository": "https://github.com/OGuedes/throne",
       "license": "MIT"
     }
   ]

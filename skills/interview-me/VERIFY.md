@@ -8,7 +8,7 @@ description: Drift-detection protocol for interview-me's --verify mode. Diffs a 
   Copyright (c) 2026 Saurabh Kumar. MIT License: see LICENSE in this directory.
 -->
 
-> **maestro note:** write every report, question and option shown to the user in the user's language (see "Language" in SKILL.md). Specs and state files live in `specs/` at the project root.
+> **throne note:** write every report, question and option shown to the user in the user's language (see "Language" in SKILL.md). Specs and state files live in `specs/` at the project root.
 
 
 # `--verify`: Spec Drift Detection Protocol
@@ -30,7 +30,7 @@ Claude reads this file when `/interview-me --verify <spec-path>` is invoked, and
 --verify --full <spec-path>   run the protocol, forcing a full scan
 ```
 
-1. Resolve `<spec-path>`. If the file does not exist, list `spec-*.md` files in `specs/` (the maestro default) **and in the project root, `docs/specs/`, or `doc/specs/` if any exist**, then ask which one via AskUserQuestion. **Do not auto-discover** and pick one silently.
+1. Resolve `<spec-path>`. If the file does not exist, list `spec-*.md` files in `specs/` (the throne default) **and in the project root, `docs/specs/`, or `doc/specs/` if any exist**, then ask which one via AskUserQuestion. **Do not auto-discover** and pick one silently.
 2. If the target is not a spec (source code, config, README), warn and confirm intent before proceeding.
 3. Record `isGitRepo` — `git rev-parse --is-inside-work-tree`. Everything about incremental scoping and rename detection degrades gracefully when this is false.
 
