@@ -1,0 +1,4 @@
+# Cache do --verify (regerável)
+*.verify-cache.json
+.preview-*.html
+.DS_Store

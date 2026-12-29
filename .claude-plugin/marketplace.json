@@ -1,0 +1,22 @@
+{
+  "name": "maestro",
+  "description": "Marketplace do plugin maestro, de OGuedes",
+  "owner": {
+    "name": "OGuedes",
+    "url": "https://github.com/OGuedes"
+  },
+  "plugins": [
+    {
+      "name": "maestro",
+      "source": "./",
+      "description": "Gestão de projetos com o Claude Code, em português: entrevista de projeto que gera uma spec em specs/. Em breve: painel HTML de progresso e orquestração de subagentes por modelo.",
+      "version": "0.1.0",
+      "author": {
+        "name": "OGuedes"
+      },
+      "homepage": "https://github.com/OGuedes/maestro",
+      "repository": "https://github.com/OGuedes/maestro",
+      "license": "MIT"
+    }
+  ]
+}
