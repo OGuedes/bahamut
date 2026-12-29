@@ -1,13 +1,13 @@
 {
-  "name": "maestro",
+  "name": "throne",
   "version": "0.2.0",
   "description": "Project management for Claude Code in English and Portuguese: a project interview that writes a spec to specs/. Coming next: an HTML progress dashboard and per-model subagent orchestration.",
   "author": {
     "name": "OGuedes",
     "url": "https://github.com/OGuedes"
   },
-  "homepage": "https://github.com/OGuedes/maestro",
-  "repository": "https://github.com/OGuedes/maestro",
+  "homepage": "https://github.com/OGuedes/throne",
+  "repository": "https://github.com/OGuedes/throne",
   "license": "MIT",
   "keywords": [
     "spec",

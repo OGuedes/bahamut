@@ -8,7 +8,7 @@ description: Document template, styling, and SVG diagram reference for the inter
   Copyright (c) 2026 Saurabh Kumar. MIT License: see LICENSE in this directory.
 -->
 
-> **maestro note:** write the preview in the user's language and set `<html lang>` to match. Translate the visible template labels below ("Draft for review", "At a Glance", "How It Works", table headers, etc.); keep CSS class names as they are.
+> **throne note:** write the preview in the user's language and set `<html lang>` to match. Translate the visible template labels below ("Draft for review", "At a Glance", "How It Works", table headers, etc.); keep CSS class names as they are.
 
 
 # Spec Preview: Document Template & Diagram Reference

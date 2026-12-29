@@ -1,10 +1,10 @@
-# maestro
+# throne
 
 🇺🇸 [English](README.md) · 🇧🇷 **Português**
 
 Plugin do [Claude Code](https://code.claude.com) para planejar e acompanhar projetos, em português ou inglês.
 
-A ideia é simples: antes de escrever código, o maestro entrevista você sobre o projeto e escreve uma **spec** (especificação). Depois, nas próximas etapas, ele vai mostrar o andamento do projeto num painel e dividir o trabalho entre subagentes, cada um no modelo de IA mais adequado à tarefa.
+A ideia é simples: antes de escrever código, o throne entrevista você sobre o projeto e escreve uma **spec** (especificação). Depois, nas próximas etapas, ele vai mostrar o andamento do projeto num painel e dividir o trabalho entre subagentes, cada um no modelo de IA mais adequado à tarefa.
 
 ## O que já funciona (etapa 1)
 
@@ -44,36 +44,36 @@ O repositório é privado por enquanto: para instalar pelo GitHub você precisa 
 No Claude Code:
 
 ```text
-/plugin marketplace add OGuedes/maestro
-/plugin install maestro@maestro
+/plugin marketplace add OGuedes/throne
+/plugin install throne@throne
 ```
 
 Ou no terminal:
 
 ```bash
-claude plugin marketplace add OGuedes/maestro
+claude plugin marketplace add OGuedes/throne
 ```
 
 ```bash
-claude plugin install maestro@maestro
+claude plugin install throne@throne
 ```
 
 Para testar a partir de uma cópia local (por exemplo, depois de clonar):
 
 ```bash
-claude plugin marketplace add ~/projetos/maestro
+claude plugin marketplace add ~/projetos/throne
 ```
 
 Para remover:
 
 ```bash
-claude plugin uninstall maestro@maestro
+claude plugin uninstall throne@throne
 ```
 
 ## Estrutura
 
 ```text
-maestro/
+throne/
 ├── .claude-plugin/
 │   ├── plugin.json         # manifesto do plugin
 │   └── marketplace.json    # este repositório também é o marketplace
