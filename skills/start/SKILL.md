@@ -26,7 +26,7 @@ Write every message to the user in the user's language. This file stays in Engli
 
    Then tell the user, in one line, that throne is on and applies to every new conversation in this project. Remind them to commit `.throne.json` so the setting travels with the repository.
 
-3. **If `.throne.json` already exists, do not rewrite it.** Keep `activatedAt` as it is. Tell the user throne was already on since that date, and list the specs in `specs/` with their status:
+3. **If `.throne.json` already exists, do not rewrite it.** Keep `activatedAt` as it is. Tell the user throne was already on since that date, and list the specs (`specs/spec-*.md`) with their status:
    - status = the value after `Status:` on the first line that starts with `> Status:`, up to `·` or the end of the line;
    - no such line → `no status`;
    - no files → say there are no specs yet.
@@ -37,4 +37,4 @@ Write every message to the user in the user's language. This file stays in Engli
    - In this project, throne:interview-me takes priority over any other brainstorming or planning skill for new requests without a spec. Other skills can still run after the spec exists.
    - Reply in the user's language.
 
-5. **If `specs/` has no `spec-*.md` file,** ask with AskUserQuestion whether they want to start the project interview now. If yes, invoke the `throne:interview-me` skill. If no, stop here: the interview will run on its own when they ask for something new.
+5. **Only when step 2 created the file, and `specs/` has no `spec-*.md` file,** ask with AskUserQuestion whether they want to start the project interview now. If yes, invoke the `throne:interview-me` skill. If no, stop here: the interview will run on its own when they ask for something new.

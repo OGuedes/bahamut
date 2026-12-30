@@ -56,4 +56,23 @@ d="$(newdir)"; activate "$d"; mkdir -p "$d/sub"
 run_hook "$d/sub"
 [ -z "$OUT" ] && [ "$CODE" = 0 ]; check fora_do_git_subpasta $?
 
+# so_arquivos_spec: only specs/spec-*.md count as specs
+d="$(newdir)"; activate "$d"; mkdir -p "$d/specs"
+printf '# notes\n' > "$d/specs/notes.md"
+run_hook "$d"
+ctx="$(context)" && [[ "$ctx" == *"No specs yet"* ]] && [[ "$ctx" != *"notes.md"* ]]; check so_arquivos_spec $?
+
+# nome_com_controle: a spec name with a control character is skipped, JSON stays valid
+d="$(newdir)"; activate "$d"; mkdir -p "$d/specs"
+printf '> Status: draft\n' > "$d/specs/spec-a$(printf '\033')b.md"
+printf '> Status: draft\n' > "$d/specs/spec-ok.md"
+run_hook "$d"
+ctx="$(context)" && [[ "$ctx" == *"spec-ok.md (draft)"* ]] && [[ "$ctx" != *"spec-a"* ]]; check nome_com_controle $?
+
+# status_com_controle: control characters in a status value are removed
+d="$(newdir)"; activate "$d"; mkdir -p "$d/specs"
+printf '> Status: dr\001aft\n' > "$d/specs/spec-c.md"
+run_hook "$d"
+ctx="$(context)" && [[ "$ctx" == *"spec-c.md (draft)"* ]]; check status_com_controle $?
+
 exit "$FAIL"

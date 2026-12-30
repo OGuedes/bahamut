@@ -21,6 +21,7 @@ spec_status() {
       value="${line#> Status:}"
       value="${value%%·*}"
       value="${value//[[:space:]]/}"
+      value="${value//[[:cntrl:]]/}"
       [ -n "$value" ] && { printf '%s' "$value"; return; }
       break
     fi
@@ -30,9 +31,12 @@ spec_status() {
 
 specs=""
 if [ -d "$root/specs" ]; then
-  for f in "$root"/specs/*.md; do
+  for f in "$root"/specs/spec-*.md; do
     [ -f "$f" ] || continue
-    specs+="- ${f##*/} ($(spec_status "$f"))"$'\n'
+    name="${f##*/}"
+    # Skip names with control characters: they would break the JSON output.
+    [[ "$name" == *[[:cntrl:]]* ]] && continue
+    specs+="- $name ($(spec_status "$f"))"$'\n'
   done
 fi
 [ -n "$specs" ] || specs="- No specs yet in specs/."$'\n'
