@@ -1,10 +1,12 @@
-# throne
+# bahamut
 
 🇺🇸 [English](README.md) · 🇧🇷 **Português**
 
 Plugin do [Claude Code](https://code.claude.com) para planejar e acompanhar projetos, em português ou inglês.
 
-A ideia é simples: antes de escrever código, o throne entrevista você sobre o projeto e escreve uma **spec** (especificação). Depois, nas próximas etapas, ele vai mostrar o andamento do projeto num painel e dividir o trabalho entre subagentes, cada um no modelo de IA mais adequado à tarefa.
+A ideia é simples: antes de escrever código, o bahamut entrevista você sobre o projeto e escreve uma **spec** (especificação). Depois, nas próximas etapas, ele vai mostrar o andamento do projeto num painel e dividir o trabalho entre subagentes, cada um no modelo de IA mais adequado à tarefa.
+
+O nome vem do Bahamut, o rei dos dragões e a invocação mais forte do Final Fantasy: combina com um plugin que vai invocar subagentes. Até a v0.3.0 o plugin se chamava throne (e, antes disso, maestro).
 
 ## O que já funciona (etapa 1)
 
@@ -32,23 +34,23 @@ Como usar, dentro do Claude Code, na pasta do seu projeto:
 Rode uma vez, dentro do Claude Code, na pasta do seu projeto:
 
 ```text
-/throne:start
+/bahamut:start
 ```
 
-Isso cria o arquivo `.throne.json` na raiz do projeto. Daí em diante, toda conversa nova nesse projeto já começa com as regras do throne, sem você precisar digitar os comandos:
+Isso cria o arquivo `.bahamut.json` na raiz do projeto. Daí em diante, toda conversa nova nesse projeto já começa com as regras do bahamut, sem você precisar digitar os comandos:
 
 - peça um projeto novo ou uma funcionalidade nova que ainda não tem spec em `specs/`, e a entrevista começa sozinha, antes de qualquer código;
 - ajustes pequenos, correções e perguntas seguem direto, sem entrevista;
 - `/interview-me` continua funcionando à mão quando você quiser.
 
-Faça commit do `.throne.json` para a configuração ir junto com o repositório. Para desligar, rode `/throne:stop`: ele apaga o `.throne.json` e não mexe em `specs/`. Projetos sem `.throne.json` nunca são afetados.
+Faça commit do `.bahamut.json` para a configuração ir junto com o repositório. Para desligar, rode `/bahamut:stop`: ele apaga o `.bahamut.json` e não mexe em `specs/`. Projetos sem `.bahamut.json` nunca são afetados.
 
 ## Etapas planejadas
 
 | Etapa | O que é | Situação |
 |---|---|---|
 | 1. Entrevista | Entrevista antes de codar, que gera uma spec em `specs/` | ✅ pronta |
-| 1b. Ativação | `/throne:start` liga o throne por projeto; a entrevista passa a rodar sozinha | ✅ pronta |
+| 1b. Ativação | `/bahamut:start` liga o bahamut por projeto; a entrevista passa a rodar sozinha | ✅ pronta |
 | 2. Painel | Página HTML com barra de progresso geral, porcentagem por fase, prazos, o que está em protótipo, specs, skills e plugins usados e o que cada subagente está fazendo | 🗓️ em design |
 | 3. Orquestração | Divide o trabalho entre subagentes, cada um no modelo mais adequado (Opus, Fable, Sonnet, Haiku) | 🗓️ em design |
 
@@ -61,50 +63,50 @@ O repositório é privado por enquanto: para instalar pelo GitHub você precisa 
 No Claude Code:
 
 ```text
-/plugin marketplace add OGuedes/throne
-/plugin install throne@throne
+/plugin marketplace add OGuedes/bahamut
+/plugin install bahamut@bahamut
 ```
 
 Ou no terminal:
 
 ```bash
-claude plugin marketplace add OGuedes/throne
+claude plugin marketplace add OGuedes/bahamut
 ```
 
 ```bash
-claude plugin install throne@throne
+claude plugin install bahamut@bahamut
 ```
 
 Para testar a partir de uma cópia local (por exemplo, depois de clonar):
 
 ```bash
-claude plugin marketplace add ~/projetos/throne
+claude plugin marketplace add ~/projetos/bahamut
 ```
 
 Para remover:
 
 ```bash
-claude plugin uninstall throne@throne
+claude plugin uninstall bahamut@bahamut
 ```
 
 ## Estrutura
 
 ```text
-throne/
+bahamut/
 ├── .claude-plugin/
 │   ├── plugin.json         # manifesto do plugin
 │   └── marketplace.json    # este repositório também é o marketplace
 ├── hooks/
 │   ├── hooks.json          # registra o hook de início de sessão
-│   └── session-start       # carrega as regras do throne quando há .throne.json
+│   └── session-start       # carrega as regras do bahamut quando há .bahamut.json
 ├── skills/
 │   ├── interview-me/       # skill de entrevista (adaptada, MIT de Sorbh)
 │   │   ├── SKILL.md
 │   │   ├── STYLE_PRESETS.md
 │   │   ├── VERIFY.md
 │   │   └── LICENSE
-│   ├── start/              # /throne:start
-│   └── stop/               # /throne:stop
+│   ├── start/              # /bahamut:start
+│   └── stop/               # /bahamut:stop
 ├── tests/
 │   └── session-start.test.sh
 ├── LICENSE
