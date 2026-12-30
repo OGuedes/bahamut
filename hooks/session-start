@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# throne SessionStart hook.
+# If the project has a .throne.json at its root, tell Claude the throne rules
+# for this session. Otherwise print nothing. Never fails the session.
+# Pure bash on purpose: no jq, node or python. No heredocs (bash 5.3 can hang
+# on heredocs in hooks, see obra/superpowers#571).
+set -u
+
+dir="${CLAUDE_PROJECT_DIR:-$PWD}"
+root="$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null)" || root=""
+[ -n "$root" ] || root="$dir"
+
+[ -f "$root/.throne.json" ] || exit 0
+
+# Status of a spec: value after "Status:" on the first line starting with
+# "> Status:", up to "·" or end of line, spaces removed.
+spec_status() {
+  local line value
+  while IFS= read -r line || [ -n "$line" ]; do
+    if [[ "$line" == "> Status:"* ]]; then
+      value="${line#> Status:}"
+      value="${value%%·*}"
+      value="${value//[[:space:]]/}"
+      [ -n "$value" ] && { printf '%s' "$value"; return; }
+      break
+    fi
+  done < "$1"
+  printf 'no status'
+}
+
+specs=""
+if [ -d "$root/specs" ]; then
+  for f in "$root"/specs/*.md; do
+    [ -f "$f" ] || continue
+    specs+="- ${f##*/} ($(spec_status "$f"))"$'\n'
+  done
+fi
+[ -n "$specs" ] || specs="- No specs yet in specs/."$'\n'
+specs="${specs%$'\n'}"
+
+nl=$'\n'
+ctx="throne is active in this project (.throne.json found). Follow these rules for the whole session:${nl}"
+ctx+="- When the user asks to build a new project or a new feature that has no spec in specs/, run the throne:interview-me skill before writing any code. Do not wait for the user to type /interview-me.${nl}"
+ctx+="- Small changes, bug fixes, refactors and questions go straight ahead, with no interview.${nl}"
+ctx+="- In this project, throne:interview-me takes priority over any other brainstorming or planning skill for new requests without a spec. Other skills can still run after the spec exists.${nl}"
+ctx+="- Reply in the user's language.${nl}"
+ctx+="Specs in specs/:${nl}"
+ctx+="$specs"
+
+# Escape for a JSON string.
+esc="${ctx//\\/\\\\}"
+esc="${esc//\"/\\\"}"
+esc="${esc//$'\n'/\\n}"
+esc="${esc//$'\r'/\\r}"
+esc="${esc//$'\t'/\\t}"
+
+printf '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' "$esc"
+exit 0
