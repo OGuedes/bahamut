@@ -8,7 +8,7 @@ allowed-tools: Read, Glob, Grep, Bash, Write, Edit, AskUserQuestion, Task, TaskC
 <!--
   Adapted from interview-me by Saurabh Kumar (Sorbh): https://github.com/Sorbh/interview-me
   Copyright (c) 2026 Saurabh Kumar. MIT License: see the LICENSE file in this directory.
-  Changes for the throne plugin: replies in the user's language and saves specs under specs/.
+  Changes for the bahamut plugin: replies in the user's language and saves specs under specs/.
 -->
 
 
@@ -24,7 +24,7 @@ Two things stay in English whatever the language, because tools parse them: the 
 
 ## Where Specs Live
 
-Every spec and state file goes in the **`specs/` directory at the root of the user's project** (create it if missing). The throne dashboard will read this directory, so never save elsewhere, even when the input file lives in another folder:
+Every spec and state file goes in the **`specs/` directory at the root of the user's project** (create it if missing). The bahamut dashboard will read this directory, so never save elsewhere, even when the input file lives in another folder:
 
 - `specs/spec-<kebab-name>.md` — the spec
 - `specs/.spec-<kebab-name>.interview.json` — interview state (tracked in git)
@@ -242,7 +242,7 @@ If the user skips the preview, proceed directly to Phase 5.
 ### Output Location
 The spec is **always saved as markdown at `specs/spec-<kebab-name>.md`** in the project root (see "Where Specs Live"). Do not ask about the location unless the user explicitly requests another one.
 
-Right under the spec title, add this metadata line. Labels and values stay exactly in English, in this format, because the throne hook and dashboard parse them. A translation may follow in parentheses at the end of the line:
+Right under the spec title, add this metadata line. Labels and values stay exactly in English, in this format, because the bahamut hook and dashboard parse them. A translation may follow in parentheses at the end of the line:
 
 ```markdown
 > Status: draft | approved · Created: YYYY-MM-DD · Updated: YYYY-MM-DD
