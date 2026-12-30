@@ -1,13 +1,13 @@
 {
-  "name": "throne",
-  "version": "0.3.0",
+  "name": "bahamut",
+  "version": "0.4.0",
   "description": "Project management for Claude Code in English and Portuguese: a project interview that writes a spec to specs/. Coming next: an HTML progress dashboard and per-model subagent orchestration.",
   "author": {
     "name": "OGuedes",
     "url": "https://github.com/OGuedes"
   },
-  "homepage": "https://github.com/OGuedes/throne",
-  "repository": "https://github.com/OGuedes/throne",
+  "homepage": "https://github.com/OGuedes/bahamut",
+  "repository": "https://github.com/OGuedes/bahamut",
   "license": "MIT",
   "keywords": [
     "spec",

@@ -9,7 +9,7 @@ cleanup() { rm -rf "${TMPS[@]}"; }
 trap cleanup EXIT
 
 newdir() { local d; d="$(mktemp -d)"; TMPS+=("$d"); printf '%s' "$d"; }
-activate() { printf '{"version": 1, "activatedAt": "2026-12-30", "language": "en"}\n' > "$1/.throne.json"; }
+activate() { printf '{"version": 1, "activatedAt": "2026-12-30", "language": "en"}\n' > "$1/.bahamut.json"; }
 run_hook() { OUT="$(CLAUDE_PROJECT_DIR="$1" bash "$HOOK")"; CODE=$?; }
 context() { printf '%s' "$OUT" | python3 -c 'import json,sys; d=json.load(sys.stdin)["hookSpecificOutput"]; assert d["hookEventName"]=="SessionStart"; print(d["additionalContext"])' 2>/dev/null; }
 check() { if [ "$2" = 0 ]; then echo "ok - $1"; else echo "not ok - $1"; FAIL=1; fi; }
@@ -20,7 +20,7 @@ d="$(newdir)"; run_hook "$d"
 
 # ativado_sem_specs
 d="$(newdir)"; activate "$d"; run_hook "$d"
-ctx="$(context)" && [ "$CODE" = 0 ] && [[ "$ctx" == *"throne is active in this project"* ]] && [[ "$ctx" == *"No specs yet"* ]]; check ativado_sem_specs $?
+ctx="$(context)" && [ "$CODE" = 0 ] && [[ "$ctx" == *"bahamut is active in this project"* ]] && [[ "$ctx" == *"No specs yet"* ]]; check ativado_sem_specs $?
 
 # ativado_com_specs
 d="$(newdir)"; activate "$d"; mkdir -p "$d/specs"
@@ -31,7 +31,7 @@ ctx="$(context)" && [[ "$ctx" == *"spec-login.md (approved)"* ]]; check ativado_
 # subpasta_git
 d="$(newdir)"; git -C "$d" init -q; activate "$d"; mkdir -p "$d/src/app"
 run_hook "$d/src/app"
-ctx="$(context)" && [[ "$ctx" == *"throne is active"* ]]; check subpasta_git $?
+ctx="$(context)" && [[ "$ctx" == *"bahamut is active"* ]]; check subpasta_git $?
 
 # nome_com_aspas
 d="$(newdir)"; activate "$d"; mkdir -p "$d/specs"
