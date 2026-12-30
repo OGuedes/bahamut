@@ -242,7 +242,7 @@ If the user skips the preview, proceed directly to Phase 5.
 ### Output Location
 The spec is **always saved as markdown at `specs/spec-<kebab-name>.md`** in the project root (see "Where Specs Live"). Do not ask about the location unless the user explicitly requests another one.
 
-Right under the spec title, add this metadata line for the throne dashboard (labels in the user's language are fine, values keep this format):
+Right under the spec title, add this metadata line. Labels and values stay exactly in English, in this format, because the throne hook and dashboard parse them. A translation may follow in parentheses at the end of the line:
 
 ```markdown
 > Status: draft | approved · Created: YYYY-MM-DD · Updated: YYYY-MM-DD
