@@ -1,10 +1,10 @@
-# maestro
+# throne
 
 🇺🇸 [English](README.md) · 🇧🇷 **Português**
 
 Plugin do [Claude Code](https://code.claude.com) para planejar e acompanhar projetos, em português ou inglês.
 
-A ideia é simples: antes de escrever código, o maestro entrevista você sobre o projeto e escreve uma **spec** (especificação). Depois, nas próximas etapas, ele vai mostrar o andamento do projeto num painel e dividir o trabalho entre subagentes, cada um no modelo de IA mais adequado à tarefa.
+A ideia é simples: antes de escrever código, o throne entrevista você sobre o projeto e escreve uma **spec** (especificação). Depois, nas próximas etapas, ele vai mostrar o andamento do projeto num painel e dividir o trabalho entre subagentes, cada um no modelo de IA mais adequado à tarefa.
 
 ## O que já funciona (etapa 1)
 
@@ -27,11 +27,28 @@ Como usar, dentro do Claude Code, na pasta do seu projeto:
 /interview-me --verify specs/spec-lista-de-tarefas.md
 ```
 
+## Ligar por projeto
+
+Rode uma vez, dentro do Claude Code, na pasta do seu projeto:
+
+```text
+/throne:start
+```
+
+Isso cria o arquivo `.throne.json` na raiz do projeto. Daí em diante, toda conversa nova nesse projeto já começa com as regras do throne, sem você precisar digitar os comandos:
+
+- peça um projeto novo ou uma funcionalidade nova que ainda não tem spec em `specs/`, e a entrevista começa sozinha, antes de qualquer código;
+- ajustes pequenos, correções e perguntas seguem direto, sem entrevista;
+- `/interview-me` continua funcionando à mão quando você quiser.
+
+Faça commit do `.throne.json` para a configuração ir junto com o repositório. Para desligar, rode `/throne:stop`: ele apaga o `.throne.json` e não mexe em `specs/`. Projetos sem `.throne.json` nunca são afetados.
+
 ## Etapas planejadas
 
 | Etapa | O que é | Situação |
 |---|---|---|
 | 1. Entrevista | Entrevista antes de codar, que gera uma spec em `specs/` | ✅ pronta |
+| 1b. Ativação | `/throne:start` liga o throne por projeto; a entrevista passa a rodar sozinha | ✅ pronta |
 | 2. Painel | Página HTML com barra de progresso geral, porcentagem por fase, prazos, o que está em protótipo, specs, skills e plugins usados e o que cada subagente está fazendo | 🗓️ em design |
 | 3. Orquestração | Divide o trabalho entre subagentes, cada um no modelo mais adequado (Opus, Fable, Sonnet, Haiku) | 🗓️ em design |
 
@@ -44,45 +61,52 @@ O repositório é privado por enquanto: para instalar pelo GitHub você precisa 
 No Claude Code:
 
 ```text
-/plugin marketplace add OGuedes/maestro
-/plugin install maestro@maestro
+/plugin marketplace add OGuedes/throne
+/plugin install throne@throne
 ```
 
 Ou no terminal:
 
 ```bash
-claude plugin marketplace add OGuedes/maestro
+claude plugin marketplace add OGuedes/throne
 ```
 
 ```bash
-claude plugin install maestro@maestro
+claude plugin install throne@throne
 ```
 
 Para testar a partir de uma cópia local (por exemplo, depois de clonar):
 
 ```bash
-claude plugin marketplace add ~/projetos/maestro
+claude plugin marketplace add ~/projetos/throne
 ```
 
 Para remover:
 
 ```bash
-claude plugin uninstall maestro@maestro
+claude plugin uninstall throne@throne
 ```
 
 ## Estrutura
 
 ```text
-maestro/
+throne/
 ├── .claude-plugin/
 │   ├── plugin.json         # manifesto do plugin
 │   └── marketplace.json    # este repositório também é o marketplace
+├── hooks/
+│   ├── hooks.json          # registra o hook de início de sessão
+│   └── session-start       # carrega as regras do throne quando há .throne.json
 ├── skills/
-│   └── interview-me/       # skill de entrevista (adaptada, MIT de Sorbh)
-│       ├── SKILL.md
-│       ├── STYLE_PRESETS.md
-│       ├── VERIFY.md
-│       └── LICENSE
+│   ├── interview-me/       # skill de entrevista (adaptada, MIT de Sorbh)
+│   │   ├── SKILL.md
+│   │   ├── STYLE_PRESETS.md
+│   │   ├── VERIFY.md
+│   │   └── LICENSE
+│   ├── start/              # /throne:start
+│   └── stop/               # /throne:stop
+├── tests/
+│   └── session-start.test.sh
 ├── LICENSE
 ├── README.md           # inglês
 └── README.pt-BR.md     # português
