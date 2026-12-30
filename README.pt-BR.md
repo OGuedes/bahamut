@@ -27,11 +27,28 @@ Como usar, dentro do Claude Code, na pasta do seu projeto:
 /interview-me --verify specs/spec-lista-de-tarefas.md
 ```
 
+## Ligar por projeto
+
+Rode uma vez, dentro do Claude Code, na pasta do seu projeto:
+
+```text
+/throne:start
+```
+
+Isso cria o arquivo `.throne.json` na raiz do projeto. Daí em diante, toda conversa nova nesse projeto já começa com as regras do throne, sem você precisar digitar os comandos:
+
+- peça um projeto novo ou uma funcionalidade nova que ainda não tem spec em `specs/`, e a entrevista começa sozinha, antes de qualquer código;
+- ajustes pequenos, correções e perguntas seguem direto, sem entrevista;
+- `/interview-me` continua funcionando à mão quando você quiser.
+
+Faça commit do `.throne.json` para a configuração ir junto com o repositório. Para desligar, rode `/throne:stop`: ele apaga o `.throne.json` e não mexe em `specs/`. Projetos sem `.throne.json` nunca são afetados.
+
 ## Etapas planejadas
 
 | Etapa | O que é | Situação |
 |---|---|---|
 | 1. Entrevista | Entrevista antes de codar, que gera uma spec em `specs/` | ✅ pronta |
+| 1b. Ativação | `/throne:start` liga o throne por projeto; a entrevista passa a rodar sozinha | ✅ pronta |
 | 2. Painel | Página HTML com barra de progresso geral, porcentagem por fase, prazos, o que está em protótipo, specs, skills e plugins usados e o que cada subagente está fazendo | 🗓️ em design |
 | 3. Orquestração | Divide o trabalho entre subagentes, cada um no modelo mais adequado (Opus, Fable, Sonnet, Haiku) | 🗓️ em design |
 
@@ -77,12 +94,19 @@ throne/
 ├── .claude-plugin/
 │   ├── plugin.json         # manifesto do plugin
 │   └── marketplace.json    # este repositório também é o marketplace
+├── hooks/
+│   ├── hooks.json          # registra o hook de início de sessão
+│   └── session-start       # carrega as regras do throne quando há .throne.json
 ├── skills/
-│   └── interview-me/       # skill de entrevista (adaptada, MIT de Sorbh)
-│       ├── SKILL.md
-│       ├── STYLE_PRESETS.md
-│       ├── VERIFY.md
-│       └── LICENSE
+│   ├── interview-me/       # skill de entrevista (adaptada, MIT de Sorbh)
+│   │   ├── SKILL.md
+│   │   ├── STYLE_PRESETS.md
+│   │   ├── VERIFY.md
+│   │   └── LICENSE
+│   ├── start/              # /throne:start
+│   └── stop/               # /throne:stop
+├── tests/
+│   └── session-start.test.sh
 ├── LICENSE
 ├── README.md           # inglês
 └── README.pt-BR.md     # português
